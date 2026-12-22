@@ -1,0 +1,23 @@
+{
+    "com.victronenergy.settings": {
+        "/Settings/Services/Ocpp": 1
+    },
+    "com.victronenergy.ocppserver": {
+        "/ProductName": "OCPP Server",
+        "/Devices/c_CP_2dgarage/Address": "192.168.1.42",
+        "/Devices/c_CP_2dgarage/ChargePointId": "CP-garage",
+        "/Devices/c_CP_2dgarage/Connected": 1,
+        "/Devices/c_CP_2dgarage/Enabled": 1,
+        "/Devices/c_CP_2dgarage/ProductName": "go-e go-eCharger_V4",
+        "/Devices/c_CP_2dcarport/Address": "192.168.1.43",
+        "/Devices/c_CP_2dcarport/ChargePointId": "CP-carport",
+        "/Devices/c_CP_2dcarport/Connected": 0,
+        "/Devices/c_CP_2dcarport/Enabled": 1,
+        "/Devices/c_CP_2dcarport/ProductName": "Wallbox Pulsar Plus",
+        "/Devices/c_go_2de_2d123456/Address": "192.168.1.44",
+        "/Devices/c_go_2de_2d123456/ChargePointId": "go-e-123456",
+        "/Devices/c_go_2de_2d123456/Connected": 0,
+        "/Devices/c_go_2de_2d123456/Enabled": 0,
+        "/ServerUrl": "ws://venus-hq2245abcde.local:9220/"
+    }
+}

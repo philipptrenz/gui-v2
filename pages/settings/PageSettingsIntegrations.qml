@@ -112,6 +112,17 @@ Page {
 			}
 
 			ListItemComponent {
+				dataItem: VeQuickItem { uid: Services.settings.serviceUid + "/Settings/Services/Ocpp" }
+				preferredVisible: dataItem.valid
+
+				ListNavigation {
+					//% "OCPP EV chargers"
+					text: qsTrId("pagesettingsintegrations_ocpp_ev_chargers")
+					onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsOcpp.qml", {"title": text})
+				}
+			}
+
+			ListItemComponent {
 				preferredVisible: tankSensorsItem.preferredVisible
 						|| relaysItem.preferredVisible
 						|| digitalIoItem.preferredVisible

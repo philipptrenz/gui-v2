@@ -1,0 +1,135 @@
+/*
+** Copyright (C) 2026 Victron Energy B.V.
+** See LICENSE.txt for license information.
+*/
+
+import QtQuick
+import Victron.VenusOS
+
+Page {
+	id: root
+
+	readonly property string serviceUid: BackendConnection.serviceUidForType("ocppserver")
+
+	VeQuickItem {
+		id: serverProductName
+		uid: root.serviceUid + "/ProductName"
+	}
+
+	VeQItemSortTableModel {
+		id: chargerModel
+		dynamicSortFilter: true
+		filterFlags: VeQItemSortTableModel.FilterInvalid
+		filterRole: VeQItemTableModel.UniqueIdRole
+		filterRegExp: "/Devices/\\w+/Enabled$"
+		model: VeQItemTableModel {
+			uids: [ root.serviceUid + "/Devices" ]
+			flags: VeQItemTableModel.AddAllChildren | VeQItemTableModel.AddNonLeaves | VeQItemTableModel.DontAddItem
+		}
+	}
+
+	VeQItemSortTableModel {
+		id: sortedChargerModel
+
+		filterRole: VeQItemTableModel.ValueRole
+		sortColumn: childValues.sortValueColumn
+		dynamicSortFilter: true
+
+		model: VeQItemChildModel {
+			id: childValues
+			model: chargerModel
+			sortDelegate: VeQItemSortDelegate {
+				id: chargerSortDelegate
+
+				readonly property string chargerUid: buddy.itemParent()?.uid ?? ""
+
+				sortValue: (productNameItem.value || chargePointIdItem.value || "").toUpperCase()
+
+				VeQuickItem {
+					id: productNameItem
+					uid: chargerSortDelegate.chargerUid + "/ProductName"
+				}
+
+				VeQuickItem {
+					id: chargePointIdItem
+					uid: chargerSortDelegate.chargerUid + "/ChargePointId"
+				}
+			}
+		}
+	}
+
+	GradientListView {
+		id: chargerListView
+
+		header: SettingsColumn {
+			width: parent?.width ?? 0
+
+			ListSwitch {
+				//% "Enable OCPP server"
+				text: qsTrId("settings_ocpp_enable_server")
+				dataItem.uid: Services.settings.serviceUid + "/Settings/Services/Ocpp"
+			}
+
+			ListText {
+				//% "Server URL"
+				text: qsTrId("settings_ocpp_server_url")
+				dataItem.uid: root.serviceUid + "/ServerUrl"
+				preferredVisible: dataItem.valid
+			}
+
+			SectionHeader {
+				//% "EV chargers"
+				text: qsTrId("settings_ocpp_ev_chargers")
+				preferredVisible: serverProductName.valid
+			}
+
+			Label {
+				width: parent.width
+				topPadding: visible ? Theme.geometry_listItem_height : 0
+				//% "No chargers discovered"
+				text: qsTrId("settings_ocpp_no_chargers_discovered")
+				color: Theme.color_font_secondary
+				font.pixelSize: Theme.font_size_body2
+				horizontalAlignment: Text.AlignHCenter
+				wrapMode: Text.Wrap
+				visible: serverProductName.valid && chargerListView.count === 0
+			}
+		}
+		model: sortedChargerModel
+		delegate: ListNavigation {
+			id: chargerDelegate
+
+			required property VeQItem item
+			readonly property string uid: item.itemParent().uid
+
+			text: productName.value || chargePointId.value || ""
+			//: Charger status: the user has not allowed this charger to connect
+			//% "Not enabled"
+			secondaryText: chargerEnabled.value === 0 ? qsTrId("settings_ocpp_charger_not_enabled")
+					: chargerConnected.value === 1 ? CommonWords.connected
+					: CommonWords.disconnected
+			onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsOcppCharger.qml",
+												   { bindPrefix: chargerDelegate.uid, title: text })
+
+			VeQuickItem {
+				id: productName
+				uid: chargerDelegate.uid + "/ProductName"
+			}
+
+			VeQuickItem {
+				id: chargePointId
+				uid: chargerDelegate.uid + "/ChargePointId"
+			}
+
+			VeQuickItem {
+				id: chargerEnabled
+				uid: chargerDelegate.uid + "/Enabled"
+			}
+
+			VeQuickItem {
+				id: chargerConnected
+				uid: chargerDelegate.uid + "/Connected"
+			}
+		}
+	}
+}
