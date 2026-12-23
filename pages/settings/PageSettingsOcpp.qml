@@ -17,6 +17,19 @@ Page {
 	}
 
 	VeQItemSortTableModel {
+		id: tagModel
+		dynamicSortFilter: true
+		filterFlags: VeQItemSortTableModel.FilterInvalid
+		filterRole: VeQItemTableModel.UniqueIdRole
+		// The service names a tag's path in upper case, so this leaves out /IdTags/LastRefused.
+		filterRegExp: "/IdTags/[A-Z0-9_]+/IdTag$"
+		model: VeQItemTableModel {
+			uids: [ root.serviceUid + "/IdTags" ]
+			flags: VeQItemTableModel.AddAllChildren | VeQItemTableModel.AddNonLeaves | VeQItemTableModel.DontAddItem
+		}
+	}
+
+	VeQItemSortTableModel {
 		id: chargerModel
 		dynamicSortFilter: true
 		filterFlags: VeQItemSortTableModel.FilterInvalid
@@ -75,6 +88,19 @@ Page {
 				text: qsTrId("settings_ocpp_server_url")
 				dataItem.uid: root.serviceUid + "/ServerUrl"
 				preferredVisible: dataItem.valid
+			}
+
+			ListNavigation {
+				//% "Charging tags"
+				text: qsTrId("settings_ocpp_charging_tags")
+				secondaryText: tagModel.rowCount
+				preferredVisible: idTagsAdd.valid
+				onClicked: Global.pageManager.pushPage("/pages/settings/PageSettingsOcppTags.qml", { title: text, tagModel: tagModel })
+
+				VeQuickItem {
+					id: idTagsAdd
+					uid: root.serviceUid + "/IdTags/Add"
+				}
 			}
 
 			ListButton {

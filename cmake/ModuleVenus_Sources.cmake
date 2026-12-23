@@ -504,6 +504,8 @@ set (VictronVenusOS_QML_MODULE_SOURCES
     pages/settings/PageSettingsNodeRed.qml
     pages/settings/PageSettingsOcpp.qml
     pages/settings/PageSettingsOcppCharger.qml
+    pages/settings/PageSettingsOcppTag.qml
+    pages/settings/PageSettingsOcppTags.qml
     pages/settings/PageSettingsRelay.qml
     pages/settings/PageSettingsRelayTempSensors.qml
     pages/settings/PageSettingsRootfsSelect.qml

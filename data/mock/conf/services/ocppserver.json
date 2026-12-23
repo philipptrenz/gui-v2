@@ -20,6 +20,16 @@
         "/Devices/c_go_2de_2d123456/ChargePointId": "go-e-123456",
         "/Devices/c_go_2de_2d123456/Connected": 0,
         "/Devices/c_go_2de_2d123456/Enabled": 0,
+        "/IdTags/04A1B2C3D4/IdTag": "04A1B2C3D4",
+        "/IdTags/04A1B2C3D4/Name": "Anna's car",
+        "/IdTags/04A1B2C3D4/Remove": 0,
+        "/IdTags/04BB0099AA/IdTag": "04BB0099AA",
+        "/IdTags/04BB0099AA/Name": "Guest",
+        "/IdTags/04BB0099AA/Remove": 0,
+        "/IdTags/Add": "",
+        "/IdTags/LastRefused/DeviceInstance": 75,
+        "/IdTags/LastRefused/IdTag": "04FFEE0011",
+        "/IdTags/LastRefused/Time": 1766400000,
         "/ServerUrl": "ws://venus-hq2245abcde.local:9220/"
     }
 }
