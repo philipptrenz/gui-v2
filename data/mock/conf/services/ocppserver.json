@@ -4,6 +4,8 @@
     },
     "com.victronenergy.ocppserver": {
         "/ProductName": "OCPP Server",
+        "/Discover/CountDown": 0,
+        "/Discover/Enable": 0,
         "/Devices/c_CP_2dgarage/Address": "192.168.1.42",
         "/Devices/c_CP_2dgarage/ChargePointId": "CP-garage",
         "/Devices/c_CP_2dgarage/Connected": 1,

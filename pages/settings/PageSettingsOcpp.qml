@@ -77,6 +77,31 @@ Page {
 				preferredVisible: dataItem.valid
 			}
 
+			ListButton {
+				//% "Discover new EV chargers"
+				text: qsTrId("settings_ocpp_discover_chargers")
+				secondaryText: readOnly
+						  //: %1 = number of seconds remaining
+						  //% "Active \u2022 %1s remaining"
+						? qsTrId("settings_ocpp_discover_active").arg(discoverCountDown.value)
+						: CommonWords.start_action
+				// Writing 1 during a search doesn't restart it.
+				readOnly: discoverCountDown.value > 0
+				writeAccessLevel: VenusOS.User_AccessType_User
+				preferredVisible: discoverEnable.valid
+				onClicked: discoverEnable.setValue(1)
+
+				VeQuickItem {
+					id: discoverEnable
+					uid: root.serviceUid + "/Discover/Enable"
+				}
+
+				VeQuickItem {
+					id: discoverCountDown
+					uid: root.serviceUid + "/Discover/CountDown"
+				}
+			}
+
 			SectionHeader {
 				//% "EV chargers"
 				text: qsTrId("settings_ocpp_ev_chargers")
